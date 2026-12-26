@@ -1,0 +1,50 @@
+spring:
+
+  application:
+    name: trustdesk
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:trustdesk}
+    username: ${DB_USERNAME:trustdesk}
+    password: ${DB_PASSWORD:trustdesk}
+
+    hikari:
+      pool-name: TrustDeskConnectionPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${APP_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: never
+
+trustdesk:
+  security:
+    api-token: ${TRUSTDESK_API_TOKEN}
+
+logging:
+  level:
+    root: INFO
+    com.trustdesk: DEBUG
